@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Remembrall",
+  "version": "1.0",
+  "description": "Active recall checkpoints for lecture videos",
+  "permissions": ["activeTab", "scripting", "storage", "offscreen"],
+  "host_permissions": [
+    "http://localhost:8080/*",
+    "ws://localhost:8080/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": "icons/icon48.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["overlay.css"]
+    }
+  ]
+}
